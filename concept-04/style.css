@@ -1,0 +1,493 @@
+@font-face {
+  font-family: Onest;
+  src: url("assets/fonts/onest-cyrillic.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: Onest;
+  src: url("assets/fonts/onest-latin.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-italic-cyrillic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  color-scheme: dark;
+  --night: #070e18;
+  --gold: #ffc288;
+  --muted: #becad6;
+  --rule: rgb(214 232 255 / 20%);
+  --gutter: max(6vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  background: var(--night);
+  color: #fcfaf6;
+  font: 400 100%/1.5 Onest, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, figure, h1, h2, p, dl, dd { margin: 0; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, input:focus-visible + label {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), 83rem);
+  margin-inline: auto;
+}
+
+.visually-hidden, .symbols {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Header and shared controls */
+.masthead {
+  position: absolute;
+  z-index: 1;
+  inset: env(safe-area-inset-top) 0 auto;
+  min-height: 4.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand, nav, nav a, .explore a, footer a, .action {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.brand {
+  font-size: clamp(1.05rem, 4.7vw, 1.4rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -.05em;
+}
+
+.brand img { width: clamp(1.7rem, 7.6vw, 2.25rem); height: auto; }
+nav { gap: clamp(1.7rem, 3.5vw, 4rem); }
+nav a, footer a, .explore a {
+  min-height: 44px;
+  font-size: clamp(.85rem, 2vw, .98rem);
+  letter-spacing: -.016em;
+}
+
+.how-link, .telegram-link { display: none; }
+.telegram-link { padding-inline-end: .3rem; }
+.telegram-link svg { transform: rotate(225deg); }
+
+.action {
+  justify-content: center;
+  gap: .7rem;
+  min-height: 3.5rem;
+  padding: .8rem 1.65rem;
+  border-radius: 2.5rem;
+  background: var(--gold);
+  color: #191309;
+  box-shadow: inset 0 1px 0 #ffe4c5, 0 8px 26px -10px rgb(1 6 14 / 70%);
+  font-size: 1.025rem;
+  line-height: 1.24;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+
+a:active, .scenarios label:active { opacity: .8; }
+
+/* The route stays below the message on small screens. */
+.evening, .guide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.evening {
+  min-height: min(100svh, 61rem);
+  padding: calc(5.65rem + env(safe-area-inset-top)) 0 clamp(10rem, 44vw, 15rem);
+  background: #051224;
+}
+
+.road {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: clamp(22rem, 106vw, 35rem);
+}
+
+.road img, .window {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 79% center;
+}
+
+.road::after, .guide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #051224, transparent 44% 88%, var(--night));
+}
+
+.scene { display: grid; justify-items: center; }
+.intro { width: min(100%, 29rem); }
+h1, h2 {
+  font-size: min(14.4vw, 4.75rem);
+  line-height: 1.03;
+  font-weight: 450;
+  letter-spacing: -.06em;
+}
+
+em {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  color: var(--gold);
+  font-size: 1.1em;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+h1 em { margin-inline-start: -.025em; }
+.intro p {
+  max-width: 24em;
+  margin-block: 1.1rem 1.45rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  line-height: 1.42;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+
+.pair { white-space: nowrap; }
+.explore { display: none; }
+
+/* The original Telegram pixels sit in a translucent bevel. */
+.signal, .example {
+  width: min(100%, 22rem);
+  text-align: center;
+}
+
+.signal {
+  margin-block-start: 1.4rem;
+  width: min(81vw, 21.5rem);
+}
+
+figcaption {
+  color: #d3deeb;
+  font-size: .835rem;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 7px #071425;
+}
+
+.signal figcaption { margin-bottom: .95rem; }
+.glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: clamp(1.55rem, 3vw, 2.2rem);
+  padding: clamp(8px, 1.1vw, 14px);
+  background: linear-gradient(130deg, #c0dcfd69, #24354970 17%, #27324975 65%, #ffc08375);
+  box-shadow:
+    inset 0 1px 2px #e9f4ff96, inset 0 -2px 3px #ffd5a770,
+    inset -2px 0 3px #ecf1ff80, inset 3px 1px 5px #abdfff30,
+    1px 2px 0 #132235, 2px 4px 1px #857770, 3px 5px 1px #1e2732,
+    2px 9px 14px -6px #030816, 0 32px 55px -17px #020913d9;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(138deg, #fff, #b6dafe5e 15%, transparent 31% 55%, #ffc593 80%, #fff2d5 92%, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glass img {
+  width: 100%;
+  height: auto;
+}
+
+/* Two native choices work offline and without JavaScript. */
+.guide { padding-block: 4.25rem 5.5rem; }
+.window {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 0;
+  height: min(57%, 36rem);
+  object-position: 4% center;
+}
+
+.guide::before {
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--night) 47%, transparent 69% 81%, var(--night));
+}
+
+.scenarios {
+  min-width: 0;
+  max-width: 30rem;
+  padding: 0;
+  border: 0;
+  position: relative;
+  display: grid;
+  grid-template-areas: "title" "seats" "booking" "copy" "example";
+}
+
+h2 {
+  font-size: min(12vw, 3.7rem);
+  line-height: 1.1;
+}
+
+.scenarios h2 { grid-area: title; margin-bottom: 1.35rem; }
+label[for="seats"] { grid-area: seats; }
+label[for="booking"] { grid-area: booking; }
+.scenarios label {
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+  min-height: 3.5rem;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.scenarios label::before {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.scenarios input:checked + label { color: var(--gold); }
+.scenarios input:checked + label::before {
+  background: currentColor;
+  box-shadow: inset 0 0 0 4px var(--night);
+}
+
+.explanation {
+  color: #e0e7f0;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+  grid-area: copy;
+  margin-block: 1.35rem;
+}
+
+.explanation p + p { margin-top: .9em; }
+strong { color: white; font-weight: 575; }
+.example {
+  grid-area: example;
+  margin-top: 1.15rem;
+  align-self: center;
+  justify-self: center;
+}
+
+.example figcaption { margin-top: 1.5rem; }
+.for-seats, .for-booking { visibility: hidden; opacity: 0; }
+#seats:checked ~ .for-seats, #booking:checked ~ .for-booking {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Destinations and hand-off */
+.routes {
+  text-align: center;
+  padding-block: 1.25rem 4.2rem;
+}
+
+.routes h2 {
+  font-size: clamp(1rem, 1.45vw, 1.28rem);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  color: var(--muted);
+}
+
+.lines { margin-block: 1.1rem 2.55rem; }
+.lines dt {
+  display: flex;
+  justify-content: center;
+  gap: .4em;
+  align-items: center;
+  line-height: 1.26;
+  letter-spacing: -.04em;
+}
+
+.lines svg { width: 1.38em; height: .7em; color: var(--gold); }
+.lines dd {
+  max-width: 33em;
+  margin: .85rem auto 0;
+  color: var(--muted);
+  font-size: clamp(.98rem, 1.45vw, 1.125rem);
+  text-wrap: balance;
+}
+
+.main-line dt {
+  font-size: min(9.2vw, 6.25rem);
+  letter-spacing: -.055em;
+  gap: .26em;
+}
+
+.main-line em { align-self: baseline; }
+.other-lines {
+  display: grid;
+  justify-content: center;
+  row-gap: .55rem;
+  margin-top: clamp(2rem,4vw,3rem);
+}
+
+.other-lines dt { font-size: min(6.25vw, 1.8rem); }
+.other-lines dd { grid-column: 1 / -1; margin-top: .28rem; }
+.start p { color: var(--muted); font-size: .875rem; margin-top: 1.05rem; }
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.65rem calc(1.75rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+footer p { max-width: 48rem; font-size: .89rem; color: var(--muted); }
+footer svg { transform: rotate(180deg); }
+
+@media (min-width: 38rem) {
+  .how-link, .telegram-link { display: inline-flex; }
+  .masthead { min-height: 5.25rem; }
+  .intro { text-align: center; }
+  .intro p { margin-inline: auto; }
+  .evening { padding-top: calc(7rem + env(safe-area-inset-top)); }
+  .signal { margin-block-start: 2rem; }
+  .road img { object-position: 88% center; }
+  .action { font-size: 1.1rem; min-height: 3.9rem; padding-inline: 1.95rem; }
+}
+
+@media (min-width: 46rem) {
+  .other-lines { grid-template-columns: auto auto; }
+  .other-lines dt { font-size: min(2.98vw, 1.9rem); padding-inline: 1.1em; }
+  .other-lines dt + dt { border-left: 1px solid var(--rule); }
+}
+
+@media (min-width: 56rem) {
+  :root { --gutter: max(7vw, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .masthead { min-height: 6.7rem; }
+  .evening {
+    min-height: clamp(43rem, 100svh, 67.5rem);
+    padding-block: calc(clamp(10.5rem, 21svh, 15.75rem) + env(safe-area-inset-top)) clamp(11rem, 24svh, 18rem);
+  }
+  .road { height: 100%; }
+  .road img { object-position: 55% center; }
+  .road::after {
+    background:
+      linear-gradient(90deg, #030b18ad, #040c1b65 30%, transparent 51%),
+      linear-gradient(to bottom, #03102260, transparent 35% 77%, var(--night));
+  }
+  .scene {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3vw;
+  }
+  .intro { width: 52%; text-align: left; }
+  h1 { font-size: min(7.05vw, 6.94rem); }
+  .intro p {
+    margin: 1.85rem 0 2.15rem;
+    max-width: min(36vw, 23.75em);
+    font-size: clamp(1.08rem, 1.45vw, 1.31rem);
+    line-height: 1.5;
+    text-shadow: 0 1px 6px #041128;
+  }
+  .signal {
+    width: clamp(19.25rem, 29vw, 27.5rem);
+    margin: 0 clamp(0rem, 10vw - 6.25rem, 4rem) 0 0;
+    perspective: 80rem;
+  }
+  .signal .glass { transform: rotateY(-9deg) rotateZ(3.2deg); }
+  .signal figcaption { margin-bottom: 1.65rem; }
+  figcaption { font-size: .92rem; }
+  .explore {
+    position: absolute;
+    display: block;
+    inset: auto 0 4.5%;
+  }
+  .explore a { color: #e3eaf3; }
+  .guide { padding-block: clamp(6.5rem, 9.5vw, 10.25rem); }
+  .window { height: 100%; object-position: left center; }
+  .guide::before {
+    background:
+      linear-gradient(90deg, transparent 30%, #070e18de 71%),
+      linear-gradient(to bottom, var(--night), transparent 30% 67%, var(--night));
+  }
+  .scenarios {
+    max-width: none;
+    grid-template-columns: 46% 46%;
+    justify-content: space-between;
+    grid-template-areas: "example title" "example seats" "example booking" "example copy";
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  h2 { font-size: min(5.05vw, 5rem); }
+  .scenarios h2 { align-self: end; margin-bottom: 2rem; }
+  .explanation { max-width: 28em; margin: 1.75rem 0 0; align-self: start; }
+  .example { width: min(29vw, 24rem); min-width: 19.5rem; margin: 0; }
+  .routes { padding-block: 4.5rem 6.5rem; }
+  .lines { margin-block: 1.35rem 3.5rem; }
+  footer p { max-width: min(70%, 48rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, label { transition: color .2s, background-color .2s, opacity .2s; }
+  .action svg, .explore svg { transition: transform .35s ease; }
+  .signal .glass { animation: arrive 1s cubic-bezier(.16,.84,.27,1); }
+  .for-booking, .for-seats { transition: opacity .4s, visibility .4s; }
+  .example { transition: translate .52s cubic-bezier(.18,.84,.25,1), opacity .36s, visibility .36s; }
+  #seats:not(:checked) ~ .example.for-seats { translate: 0 -1.5rem; }
+  #booking:not(:checked) ~ .example.for-booking { translate: 0 1.5rem; }
+}
+
+@keyframes arrive {
+  from { translate: 0 1.5rem; rotate: -3deg; }
+  to { translate: 0; rotate: 0deg; }
+}
+
+@media (hover: hover) {
+  nav a:hover, footer a:hover, .explore a:hover { color: var(--gold); }
+  .scenarios input:not(:checked) + label:hover { color: white; }
+  .action:hover { background: #ffd1a4; }
+  .action:hover svg { transform: translate(2px,-2px); }
+  .explore a:hover svg { transform: translateY(3px); }
+}

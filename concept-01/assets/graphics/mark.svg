@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="25" y1="0" x2="25" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35bdff"/>
+      <stop offset=".58" stop-color="#087df2"/>
+      <stop offset="1" stop-color="#0353d1"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" y1="25" x2="48" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#aee5ff"/>
+      <stop offset=".45" stop-color="#fff"/>
+      <stop offset="1" stop-color="#d0eeff"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <path d="M24 1C34 1 39 1 43 5S47 14 47 24 47 39 43 43 34 47 24 47 9 47 5 43 1 34 1 24 1 9 5 5 14 1 24 1Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0h48v48H0Z" fill="url(#glass)"/>
+    <path d="M-5 24C10 44 31 39 52 5" stroke="#0348c1" opacity=".32" stroke-width="10"/>
+    <path d="M-5 22C10 42 31 37 52 3" stroke="url(#rail)" stroke-width="10"/>
+    <path d="M-5 22C10 42 31 37 52 3" stroke="#0785f6" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <circle cx="17.5" cy="16.5" r="5.5" fill="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="telegram-url" content="https://t.me/minskline_atriline_bot?start=landing_v3">
+  <title>Ловим места — бот для поездок на маршрутке Минск ↔ Бобруйск</title>
+  <meta name="description" content="На маршрутку нет мест? Бот напишет в Telegram, если место освободится или откроется бронь. Минск, Бобруйск и Осиповичи.">
+  <meta name="theme-color" content="#ffe8c7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_BY">
+  <meta property="og:title" content="Пятница. Домой бы. — Ловим места">
+  <meta property="og:description" content="На маршрутку Минск — Бобруйск нет мест? Бот проверит рейсы за тебя и напишет в Telegram, если место освободится.">
+  <meta property="og:image" content="https://astivard.github.io/minskline-landing/concept-03/assets/images/share.jpg">
+  <meta property="og:image:alt" content="Пятница. Домой бы. Пассажирка в красном шарфе у Ворот Минска.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/graphics/swallow.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <meta property="og:url" content="https://astivard.github.io/minskline-landing/concept-03/">
+  <link rel="canonical" href="https://astivard.github.io/minskline-landing/concept-03/">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2.1 10.9 20.7 3c1.4-.6 2.2 0 1.9 1.8l-3.1 15.1c-.2 1.1-.9 1.4-1.9.9l-7.7-5.7c-.8-.6-.8-1 0-1.7L18 6.7c.5-.5.1-.8-.5-.4L7.1 12.9c-.5.4-1.1.4-1.9.2l-3.1-1c-1.1-.3-1-.8 0-1.2Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 36 20">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2 10h31m-8-8 8 8-8 8"/>
+    </symbol>
+  </svg>
+
+  <header class="cover" id="home">
+    <nav class="wrap masthead" aria-label="На странице">
+      <a class="brand" href="#home">
+        <img src="assets/graphics/swallow.svg" width="64" height="58" alt="">
+        Ловим места
+      </a>
+      <a class="story-link" href="#story">Как это работает</a>
+      <a class="booking-link" href="#plans">Бронь заранее</a>
+      <a href="#routes">Маршруты<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+
+    <div class="wrap opening">
+      <h1>Пятница. <em>Домой бы.
+        <svg class="stroke" viewBox="0 0 481 32" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M1 22C92 4 318-9 471 12l9 5-27-1 8 3C360 9 184 7 39 25l-26 5 7-5-17 1Z"/>
+          <path fill="currentColor" d="M149 22q142-15 295-3l29 4-22-1c-117-8-194-5-302 0"/>
+        </svg>
+      </em></h1>
+      <p>На маршрутку <strong>Минск&nbsp;— Бобруйск</strong> уже нет&nbsp;мест? Бот проверит рейсы за&nbsp;тебя и&nbsp;напишет в&nbsp;Telegram, если место освободится.</p>
+      <div class="invitation">
+        <a class="launch" data-telegram target="_top" href="https://t.me/minskline_atriline_bot?start=landing_v3">
+          <svg aria-hidden="true"><use href="#plane"/></svg>
+          Открыть в Telegram
+        </a>
+        <span class="annotation">бесплатно</span>
+      </div>
+    </div>
+
+    <div class="city">
+      <picture>
+        <source media="(max-width: 680px)" srcset="assets/images/hero-small.webp" width="861" height="672">
+        <img src="assets/images/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </picture>
+      <figure class="arrival">
+        <figcaption class="annotation">Пример сообщения</figcaption>
+        <img src="assets/images/notice.webp" width="612" height="180" alt="Есть места! Минск — Бобруйск, пятница, 11 декабря. На 19:30 у Атрилайна одно место.">
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap story" id="story" aria-labelledby="story-title">
+      <h2 id="story-title">Пока остывает <em>кофе</em></h2>
+      <div class="tabs" role="tablist" aria-label="Эпизоды одной пятницы" hidden>
+        <button type="button" role="tab" id="first" aria-controls="search">Сначала</button>
+        <button type="button" role="tab" id="second" aria-controls="watch">В кафе</button>
+        <button type="button" role="tab" id="third" aria-controls="call">В 15:10</button>
+      </div>
+
+      <article id="search" class="episode">
+        <div>
+          <h3>Обновить. И ещё раз.</h3>
+          <p>Вечером хочется уехать домой. У&nbsp;Минсклайна мест нет. У&nbsp;Атрилайна тоже. Рука уже тянется обновить страницу…</p>
+          <p>Открой в&nbsp;боте «Новое отслеживание». Теперь проверять сайты будет он.</p>
+        </div>
+        <figure class="snapshot">
+          <img src="assets/images/menu.webp" width="616" height="446" loading="lazy" alt="Главное меню бота с кнопками «Новое отслеживание» и «Открытие брони».">
+          <figcaption class="annotation">Из чата с ботом</figcaption>
+        </figure>
+      </article>
+      <article id="watch" class="episode">
+        <div>
+          <h3>Теперь можно и кофе.</h3>
+          <p>Выбери маршрут, одного или обоих перевозчиков и&nbsp;дату. Отметь удобные рейсы и&nbsp;укажи, сколько нужно мест.</p>
+          <p>Запусти отслеживание. Пока ты пьёшь кофе с&nbsp;подругой, бот следит за&nbsp;рейсами.</p>
+        </div>
+        <figure class="snapshot">
+          <img src="assets/images/carriers.webp" width="554" height="408" loading="lazy" alt="Выбор перевозчика из Минска в Бобруйск — Минсклайн, Атрилайн или оба сразу.">
+          <figcaption class="annotation">Можно выбрать обоих</figcaption>
+        </figure>
+      </article>
+      <article id="call" class="episode">
+        <div>
+          <h3>Телефон завибрировал.</h3>
+          <p>В&nbsp;этот раз повезло. На&nbsp;19:30 у&nbsp;Атрилайна освободилось место. В&nbsp;сообщении уже есть номера диспетчеров.</p>
+          <p>Позвони, пока место свободно. Бот его не&nbsp;держит&nbsp;— бронь нужно оформить у&nbsp;перевозчика.</p>
+        </div>
+        <figure class="snapshot">
+          <img src="assets/images/seats.webp" width="612" height="712" loading="lazy" alt="Уведомление о месте на 19:30. У Атрилайна бронь только через диспетчера. В сообщении есть телефоны и часы работы.">
+          <figcaption class="annotation">Пример уведомления</figcaption>
+        </figure>
+      </article>
+
+      <button class="continue" type="button" hidden>
+        <span>Что дальше?</span> <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
+    </section>
+
+    <section class="wrap plans" id="plans" aria-labelledby="plans-title">
+      <div>
+        <p class="annotation">На следующую поездку</p>
+        <h2 id="plans-title">А если бронь ещё <em>не&nbsp;открыли?</em></h2>
+        <p>На праздники хочется договориться обо&nbsp;всём заранее. Выбери в&nbsp;боте «Открытие брони», укажи направление, перевозчика и&nbsp;дату.</p>
+        <p>Как только бронь откроют, бот напишет в&nbsp;Telegram. Из&nbsp;сообщения можно посмотреть рейсы, перейти на&nbsp;сайт перевозчика или позвонить диспетчеру.</p>
+      </div>
+      <figure class="postcard">
+        <img src="assets/images/booking.webp" loading="lazy" width="548" height="484" alt="Бронь открыта на 28 декабря. Бот прислал контакты Минсклайна, кнопки просмотра рейсов и перехода к бронированию.">
+        <figcaption class="annotation">Пример из Telegram</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer id="routes">
+    <div class="wrap closing">
+      <h2>Домой <em>и&nbsp;обратно</em></h2>
+      <dl>
+        <div>
+          <dt>Минск ↔ Бобруйск</dt>
+          <dd>Минсклайн и&nbsp;Атрилайн</dd>
+        </div>
+        <div>
+          <dt>Минск ↔ Осиповичи</dt>
+          <dd>Столичный маршрут</dd>
+        </div>
+        <div>
+          <dt>Бобруйск ↔ Осиповичи</dt>
+          <dd>Столичный маршрут</dd>
+        </div>
+      </dl>
+      <div class="boarding">
+        <a class="launch" data-telegram target="_top" href="https://t.me/minskline_atriline_bot?start=landing_v3">
+          <svg aria-hidden="true"><use href="#plane"/></svg>
+          Открыть в Telegram
+        </a>
+        <p>Бесплатно в&nbsp;пределах лимитов бота.</p>
+      </div>
+      <p class="about">«Ловим места»&nbsp;— независимый бот. Он&nbsp;не&nbsp;бронирует места и&nbsp;не&nbsp;гарантирует их&nbsp;появление. Бронь оформляется у&nbsp;перевозчика, пока место свободно.</p>
+    </div>
+    <img class="dusk" src="assets/images/dusk.webp" width="1536" height="1024" loading="lazy" alt="">
+  </footer>
+</body>
+</html>

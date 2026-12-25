@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <defs>
+    <filter id="ambient" x="-10%" y="-70%" width="120%" height="250%">
+      <feGaussianBlur stdDeviation="30 18"/>
+    </filter>
+    <filter id="contact" x="-25%" y="-200%" width="150%" height="500%">
+      <feGaussianBlur stdDeviation="7 3.5"/>
+    </filter>
+  </defs>
+  <g fill="#4a2d04" filter="url(#ambient)">
+    <path opacity=".55" d="M66 901 207 945 665 975 1478 857 1330 782 565 812Z"/>
+    <path opacity=".74" d="M146 919 620 965 1324 865 1222 831 535 823Z"/>
+  </g>
+  <g fill="#281804" opacity=".8" filter="url(#contact)">
+    <ellipse cx="153" cy="949" rx="82" ry="7"/>
+    <ellipse cx="602" cy="973" rx="110" ry="10"/>
+    <ellipse cx="932" cy="875" rx="82" ry="8"/>
+    <ellipse cx="1312" cy="889" rx="100" ry="9"/>
+  </g>
+</svg>

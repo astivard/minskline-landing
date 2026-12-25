@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffce1f">
+  <meta name="telegram-url" content="https://t.me/minskline_atriline_bot?start=landing_v2">
+  <title>Минск ↔ Бобруйск — свободные места в маршрутках · Ловим места</title>
+  <meta name="description" content="Бесплатный бот «Ловим места» следит за маршрутками между Минском, Бобруйском и Осиповичами. Напишет в Telegram, если появятся места или откроется бронь.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_BY">
+  <meta property="og:site_name" content="Ловим места">
+  <meta property="og:title" content="Минск ↔ Бобруйск. Все места разобрали?">
+  <meta property="og:description" content="Бесплатный бот проверит рейсы за тебя. Узнай в Telegram, если место освободится или откроется бронь.">
+  <meta property="og:image" content="https://astivard.github.io/minskline-landing/concept-02/assets/images/share.png">
+  <meta property="og:image:alt" content="Ловим места. Белая маршрутка на жёлтом плакате Минск — Бобруйск.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/graphics/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <meta property="og:url" content="https://astivard.github.io/minskline-landing/concept-02/">
+  <link rel="canonical" href="https://astivard.github.io/minskline-landing/concept-02/">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand" viewBox="0 0 46 43">
+      <path fill-rule="evenodd" d="M0 0h46v33H15L3 43V33H0zM6 6h9l9 10.5L15 27H6l9-10.5zM21 6h9l9 10.5L30 27h-9l9-10.5z"/>
+    </symbol>
+    <symbol id="telegram" viewBox="0 0 24 24">
+      <path d="M2.08 10.89c5.48-2.39 9.13-3.96 10.96-4.72C18.26 4 19.35 3.62 20.05 3.61c.16 0 .51.04.74.22.19.16.25.38.28.54.02.15.05.49.03.76-.28 2.98-1.49 10.21-2.1 13.55-.25 1.41-.75 1.89-1.26 1.94-1.07.1-1.88-.71-2.92-1.39-1.63-1.06-2.55-1.72-4.13-2.76-1.83-1.2-.64-1.86.4-2.94.27-.28 5.03-4.61 5.12-5 .01-.06.02-.24-.09-.33s-.27-.06-.38-.04c-.17.04-2.79 1.77-7.85 5.19-.74.51-1.41.76-2.02.75-.67-.02-1.95-.38-2.9-.69-1.17-.38-2.11-.58-2.03-1.23.04-.33.42-.67 1.14-1.01Z"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 20 20">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 1.5v16m-7-7 7 7 7-7"/>
+    </symbol>
+    <symbol id="return" viewBox="0 0 150 102">
+      <path d="M6 17h103L92 0h28l30 27-30 27H92l17-17H6zM144 65H41l17-17H30L0 75l30 27h28L41 85h103z"/>
+    </symbol>
+    <symbol id="van" viewBox="0 0 60 60">
+      <path fill-rule="evenodd" d="M10 11q0-8 9-8h22q9 0 9 8v6h6v10h-6v22h-3v7h-8v-7H21v7h-8v-7h-3V27H4V17h6zm6 6v13h28V17q0-2-2-2H18q-2 0-2 2zm6-9v3h16V8zm-6 28v6h8v-6zm20 0v6h8v-6z"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead wrap">
+    <div class="wordmark"><svg aria-hidden="true"><use href="#brand"/></svg>Ловим места</div>
+    <nav aria-label="На странице">
+      <a class="how-link" href="#how">Как работает бот <svg aria-hidden="true"><use href="#down"/></svg></a>
+      <a href="#routes">Все направления <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="poster wrap" aria-labelledby="origin">
+      <h1 id="origin">
+        <span>Минск</span>
+        <svg aria-hidden="true"><use href="#return"/></svg>
+        <span class="sr-only">↔</span>
+        <span>Бобруйск</span>
+      </h1>
+      <div class="scene">
+        <div class="pitch">
+          <h2>Все места разобрали?</h2>
+          <p>Бесплатный бот проверит рейсы за&nbsp;тебя. Если на&nbsp;маршрутку появятся места или откроется бронь, он&nbsp;напишет в&nbsp;Telegram.</p>
+          <a class="action" data-telegram target="_top" href="https://t.me/minskline_atriline_bot?start=landing_v2">
+            <svg aria-hidden="true"><use href="#telegram"/></svg>
+            Открыть бота в Telegram
+          </a>
+        </div>
+        <div class="illustration">
+          <div class="vehicle">
+            <img class="minibus" alt="" width="1536" height="1024" fetchpriority="high"
+                 src="assets/images/minibus-1536.webp"
+                 srcset="assets/images/minibus-720.webp 720w, assets/images/minibus-1536.webp 1536w"
+                 sizes="(max-width: 759px) 94vw, (min-width: 1680px) 870px, 52vw">
+          </div>
+          <figure class="coupon">
+            <figcaption><svg aria-hidden="true"><use href="#telegram"/></svg>Пример</figcaption>
+            <img src="assets/images/message.webp" width="612" height="182" alt="Есть места! Минск → Бобруйск, пт, 11 декабря. 19:30 Атрилайн · 1 место.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="how" aria-labelledby="guide-title">
+      <div class="wrap">
+        <h2 class="display" id="guide-title">Как работает бот</h2>
+        <div class="switch" hidden role="tablist" aria-label="Примеры поездок">
+          <button type="button" role="tab" id="tab-seat" aria-controls="seat" aria-selected="true">Мест уже нет</button>
+          <button type="button" role="tab" id="tab-booking" aria-controls="booking" aria-selected="false" tabindex="-1">Бронь ещё закрыта</button>
+        </div>
+
+        <div class="example" id="seat">
+          <div class="steps">
+            <p class="situation">Мест уже нет</p>
+            <ol>
+              <li>
+                <h3>Отметь подходящие рейсы</h3>
+                <p>Выбери «Новое отслеживание», направление, перевозчиков и&nbsp;дату. Отметь один или несколько рейсов и&nbsp;укажи, сколько нужно мест.</p>
+              </li>
+              <li>
+                <h3>Займись своими делами</h3>
+                <p>Если на&nbsp;одном из&nbsp;рейсов появится нужное число мест, бот пришлёт время отправления и&nbsp;контакты диспетчера.</p>
+              </li>
+              <li>
+                <h3>Забронируй у&nbsp;перевозчика</h3>
+                <p>Позвони диспетчеру или перейди по&nbsp;ссылке, если доступна онлайн-бронь. У&nbsp;«Атрилайна» бронь только по&nbsp;телефону.</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="ticket ticket-seat">
+            <figcaption>
+              <svg aria-hidden="true"><use href="#telegram"/></svg>
+              Пример из Telegram
+            </figcaption>
+            <div class="receipt">
+              <img src="assets/images/vacancy.webp" alt="Атрилайн. Одно место на 19:30. Бронирование только через диспетчера, часы работы и телефоны указаны в сообщении." width="612" height="564" loading="lazy">
+              <img src="assets/images/vacancy-actions.webp" alt="Кнопки в боте — «Удалось забронировать» и «Отменить отслеживание»." width="612" height="140" loading="lazy">
+            </div>
+          </figure>
+        </div>
+
+        <div class="example" id="booking">
+          <div class="steps">
+            <p class="situation">Бронь ещё закрыта</p>
+            <ol>
+              <li>
+                <h3>Укажи день поездки</h3>
+                <p>Нажми «Открытие брони». Выбери направление, одного или нескольких перевозчиков и&nbsp;нужную дату.</p>
+              </li>
+              <li>
+                <h3>Оставь проверку боту</h3>
+                <p>Когда перевозчик откроет бронь, бот напишет в&nbsp;Telegram. Из&nbsp;сообщения можно сразу посмотреть рейсы.</p>
+              </li>
+              <li>
+                <h3>Выбери удобное время</h3>
+                <p>Оформи бронь на&nbsp;сайте перевозчика, если это возможно, или позвони диспетчеру. Номер будет под рукой.</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="ticket ticket-booking">
+            <figcaption>
+              <svg aria-hidden="true"><use href="#telegram"/></svg>
+              Пример из Telegram
+            </figcaption>
+            <div class="receipt">
+              <img src="assets/images/opening.webp" alt="Бронь открыта! Минск → Бобруйск, пн, 28 декабря. Бот показывает телефоны и часы работы диспетчеров Минсклайна." width="548" height="336" loading="lazy">
+              <img src="assets/images/opening-actions.webp" alt="Кнопки в боте — «Посмотреть рейсы» и «Забронировать Минсклайн»." width="548" height="140" loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="directions" id="routes" aria-labelledby="routes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display" id="routes-title">Направления</h2>
+          <p>Бот следит за&nbsp;рейсами в&nbsp;обе стороны.</p>
+        </div>
+        <dl class="lines">
+          <div>
+            <dt>Минск <span>↔</span> Бобруйск</dt>
+            <dd>Минсклайн и&nbsp;Атрилайн</dd>
+          </div>
+          <div>
+            <dt>Минск <span>↔</span> Осиповичи</dt>
+            <dd>Столичный маршрут</dd>
+          </div>
+          <div>
+            <dt>Бобруйск <span>↔</span> Осиповичи</dt>
+            <dd>Столичный маршрут</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="departure">
+      <svg aria-hidden="true"><use href="#van"/></svg>
+      <h2>Пусть проверяет бот</h2>
+      <a class="action" data-telegram target="_top" href="https://t.me/minskline_atriline_bot?start=landing_v2">
+        <svg aria-hidden="true"><use href="#telegram"/></svg>
+        Открыть бота в Telegram
+      </a>
+    </div>
+    <div class="fineprint">
+      <div class="wordmark"><svg aria-hidden="true"><use href="#brand"/></svg>Ловим места</div>
+      <p>Бот независим от&nbsp;перевозчиков и&nbsp;бесплатен в&nbsp;пределах лимитов. Он не&nbsp;бронирует места и&nbsp;не&nbsp;гарантирует, что они появятся или ты&nbsp;успеешь их&nbsp;занять.</p>
+    </div>
+  </footer>
+</body>
+</html>
