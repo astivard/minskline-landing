@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ловим места — Telegram-бот для маршруток Минск ↔ Бобруйск</title>
+  <meta name="description" content="Бесплатный Telegram-бот проверяет рейсы и напишет, если освободится место или откроется бронь. Маршрутки между Минском, Бобруйском и Осиповичами.">
+  <meta name="telegram-url" content="https://t.me/minskline_atriline_bot?start=landing_winter">
+  <meta name="theme-color" content="#081b32">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://astivard.github.io/minskline-landing/winter/">
+  <meta property="og:url" content="https://astivard.github.io/minskline-landing/winter/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_BY">
+  <meta property="og:site_name" content="Ловим места">
+  <meta property="og:title" content="Нет мест на маршрутку?">
+  <meta property="og:description" content="Бесплатный Telegram-бот напишет, если освободится место или откроется бронь на нужную дату. Минск, Бобруйск и Осиповичи.">
+  <meta property="og:image" content="https://astivard.github.io/minskline-landing/winter/assets/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ловим места. Белая маршрутка на дороге среди заснеженных елей.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/graphics/mark.svg">
+  <link rel="apple-touch-icon" href="assets/graphics/touch.png">
+  <link rel="stylesheet" href="assets/fonts/geologica.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path fill="currentColor" fill-rule="evenodd" d="M3.3 34.2A23 23 0 0 1 43.8 12.3C36.6 24.9 17.6 20.7 3.3 34.2Zm10-19.8a5.4 5.4 0 1 0 10.8 0 5.4 5.4 0 1 0-10.8 0ZM8 40.5C21.7 25 36.2 34.8 46.7 20.1A23 23 0 0 1 8 40.5Z"/>
+      <path d="M6 37.2c16-14.9 30-7.5 39-21.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="4.25 4.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M21.8 2.8c.74-.25 1.24.29 1.13 1.12-.45 3.83-2.26 13.29-3.1 17.32-.2.99-.82 1.37-1.74.81l-6.98-4.91c-.7-.5-.8-.99-.08-1.72l7-6.69c.61-.64.14-.98-.64-.48l-8.98 5.62c-.48.29-1.12.37-1.7.2l-5.06-1.62c-.97-.28-.97-1 .04-1.44L21.8 2.8Z"/>
+    </symbol>
+    <symbol id="both" viewBox="0 0 28 20">
+      <path d="M2 6h23l-5-5M26 14H3l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 20 20">
+      <path d="M10 2v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="zoom" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="10.2" cy="10.2" r="7.5"/><path d="m16 16 5.5 5.5M7 10.2h6.4M10.2 7v6.4"/>
+      </g>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main">К основному содержанию</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#top"><svg width="40" height="40" aria-hidden="true"><use href="#mark"></use></svg>Ловим места</a>
+    <nav aria-label="Разделы сайта">
+      <a href="#how">Как работает<span>&nbsp;бот</span><svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#down"></use></svg></a>
+      <a href="#routes">Маршруты</a>
+      <a href="#faq">Полезно знать</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero scene" aria-labelledby="headline">
+      <picture class="panorama">
+        <source type="image/avif" media="(max-width: 519px), (max-width: 719px) and (min-height: 541px), (max-aspect-ratio: 1/1)" srcset="assets/images/road-tall.avif">
+        <source media="(max-width: 519px), (max-width: 719px) and (min-height: 541px), (max-aspect-ratio: 1/1)" srcset="assets/images/road-tall.webp">
+        <source media="(max-width: 1050px) and (max-resolution: 1.3dppx)" srcset="assets/images/road-small.webp">
+        <source type="image/avif" srcset="assets/images/road.avif">
+        <img src="assets/images/road.webp" width="1983" height="793" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="lead">
+          <div class="route">
+            <strong>Минск <svg class="direction" width="28" height="20" aria-label="в обе стороны" role="img"><use href="#both"></use></svg> Бобруйск</strong>
+            <span aria-hidden="true">·</span>
+            <a href="#routes">Другие направления <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#down"></use></svg></a>
+          </div>
+          <h1 id="headline">Нет мест<br> на&nbsp;маршрутку?</h1>
+          <p>Бесплатный Telegram‑бот проверяет рейсы за&nbsp;вас. Он&nbsp;напишет, если освободится место или откроется бронь на&nbsp;нужную дату.</p>
+          <a class="launch" data-telegram href="https://t.me/minskline_atriline_bot?start=landing_winter">
+            <svg width="23" height="23" aria-hidden="true"><use href="#plane"></use></svg>
+            Открыть в Telegram
+          </a>
+        </div>
+        <figure class="notice">
+          <img src="assets/images/notice.webp" width="859" height="266" alt="Есть места! Минск → Бобруйск, четверг, 31 декабря. 09:15, Атрилайн, одно место.">
+          <figcaption>Пример уведомления</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how" class="guide wrap" aria-labelledby="guide-title">
+      <div class="guide-copy">
+        <h2 id="guide-title">Как работает бот?</h2>
+        <div class="switch" role="tablist" aria-label="Выберите ситуацию" hidden>
+          <button type="button" id="tab-seats" role="tab" aria-selected="true" aria-controls="seats">Все места <span>разобрали</span></button>
+          <button type="button" id="tab-opening" role="tab" aria-selected="false" aria-controls="opening" tabindex="-1">Бронь ещё <span>не открыли</span></button>
+        </div>
+        <div class="scenarios">
+          <section class="scenario" id="seats" aria-labelledby="title-seats">
+            <h3 id="title-seats">Все места разобрали</h3>
+            <ol>
+              <li class="step">
+                <div class="step-copy">
+                  <h4><span class="number" aria-hidden="true">1</span>Выберите поездку.</h4>
+                  <p id="seats-detail-1">В меню бота нажмите <strong>«Новое отслеживание»</strong>. Затем выберите маршрут, перевозчика и&nbsp;дату поездки.</p>
+                </div>
+                <figure class="example shot-menu" id="seats-example-1">
+                  <div class="phone">
+                    <div class="screen">
+                      <img src="assets/images/menu.webp" width="786" height="1704" alt="В главном меню выделена кнопка «Новое отслеживание»." loading="lazy" decoding="async">
+                      <span class="highlight new-watch"></span>
+                    </div>
+                  </div>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="step-copy">
+                  <h4><span class="number" aria-hidden="true">2</span>Запустите отслеживание.</h4>
+                  <p id="seats-detail-2">Укажите, сколько мест вам нужно. Отметьте до&nbsp;10 рейсов и&nbsp;нажмите <strong>«Готово»</strong>.</p>
+                </div>
+                <figure class="example shot-trips" id="seats-example-2">
+                  <div class="phone">
+                    <div class="screen">
+                      <img src="assets/images/trips.webp" width="786" height="1704" alt="На 31 декабря из Минска в Бобруйск отмечены девять рейсов с 08:00 до 09:55. Выделена кнопка «Готово, выбрано: 9 из 10»." loading="lazy" decoding="async">
+                      <span class="highlight done"></span>
+                    </div>
+                  </div>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="step-copy">
+                  <h4><span class="number" aria-hidden="true">3</span>Получите уведомление.</h4>
+                  <p id="seats-detail-3">Если на&nbsp;одном из&nbsp;выбранных рейсов появится нужное количество мест, бот пришлёт время отправления и&nbsp;контакты диспетчера.</p>
+                </div>
+                <figure class="example shot-seat" id="seats-example-3">
+                  <div class="phone">
+                    <div class="screen">
+                      <img src="assets/images/seat.webp" width="786" height="1704" alt="Пример уведомления. Минск → Бобруйск, 31 декабря. У Атрилайна в 09:15 появилось одно место. В сообщении есть телефоны диспетчера." loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                </figure>
+              </li>
+            </ol>
+          </section>
+          <section class="scenario" id="opening" aria-labelledby="title-opening">
+            <h3 id="title-opening">Бронь ещё не открыли</h3>
+            <ol>
+              <li class="step">
+                <div class="step-copy">
+                  <h4><span class="number" aria-hidden="true">1</span>Выберите направление.</h4>
+                  <p id="opening-detail-1">В меню бота нажмите <strong>«Открытие брони»</strong>. Затем выберите маршрут и&nbsp;перевозчика.</p>
+                </div>
+                <figure class="example shot-menu" id="opening-example-1">
+                  <div class="phone">
+                    <div class="screen">
+                      <img src="assets/images/menu.webp" width="786" height="1704" alt="В главном меню выделена кнопка «Открытие брони»." loading="lazy" decoding="async">
+                      <span class="highlight opening"></span>
+                    </div>
+                  </div>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="step-copy">
+                  <h4><span class="number" aria-hidden="true">2</span>Нажмите на дату поездки.</h4>
+                  <p id="opening-detail-2">Бот сразу создаст подписку на&nbsp;открытие брони.</p>
+                </div>
+                <figure class="example shot-calendar" id="opening-example-2">
+                  <div class="phone">
+                    <div class="screen">
+                      <img src="assets/images/calendar.webp" width="786" height="1704" alt="В календаре открытия брони из Бобруйска в Минск выделена дата поездки — 10 января." loading="lazy" decoding="async">
+                      <span class="highlight date"></span>
+                    </div>
+                  </div>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="step-copy">
+                  <h4><span class="number" aria-hidden="true">3</span>Получите уведомление.</h4>
+                  <p id="opening-detail-3">Когда откроется бронь, бот напишет вам. Вы&nbsp;сможете посмотреть рейсы и&nbsp;перейти к&nbsp;бронированию.</p>
+                </div>
+                <figure class="example shot-booking" id="opening-example-3">
+                  <div class="phone">
+                    <div class="screen">
+                      <img src="assets/images/booking.webp" width="786" height="1704" alt="Пример сообщения «Бронь открыта!» на 10 января из Бобруйска в Минск. Под ним кнопки «Посмотреть рейсы» и «Забронировать на сайте»." loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                </figure>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </div>
+      <div class="carousel-nav" role="group" aria-label="Листать шаги" hidden>
+        <button type="button" class="previous" aria-label="Предыдущий шаг">
+          <svg width="23" height="23" aria-hidden="true"><use href="#chevron"></use></svg>
+        </button>
+        <span class="position" aria-hidden="true"></span>
+        <button type="button" class="next" aria-label="Следующий шаг">
+          <svg width="23" height="23" aria-hidden="true"><use href="#chevron"></use></svg>
+        </button>
+      </div>
+      <span class="step-status visually-hidden" aria-live="polite" aria-atomic="true"></span>
+    </section>
+
+    <section class="routes" id="routes" aria-labelledby="routes-title">
+      <div class="wrap">
+        <h2 id="routes-title">Маршруты и&nbsp;перевозчики</h2>
+        <dl>
+          <div>
+            <dt>Минск <svg class="direction" width="28" height="20" aria-label="в обе стороны" role="img"><use href="#both"></use></svg> Бобруйск</dt>
+            <dd>Минсклайн <span>·</span> Атрилайн<small>Можно выбрать обоих сразу</small></dd>
+          </div>
+          <div>
+            <dt>Минск <svg class="direction" width="28" height="20" aria-label="в обе стороны" role="img"><use href="#both"></use></svg> Осиповичи</dt>
+            <dd>Столичный маршрут</dd>
+          </div>
+          <div>
+            <dt>Бобруйск <svg class="direction" width="28" height="20" aria-label="в обе стороны" role="img"><use href="#both"></use></svg> Осиповичи</dt>
+            <dd>Столичный маршрут</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Полезно знать</h2>
+      <div class="questions">
+          <details name="question">
+            <summary>Бот забронирует место за меня?</summary>
+            <p>Нет. Бот напишет, если появится свободное место. Бронь вы оформляете сами&nbsp;— на сайте перевозчика или через диспетчера.</p>
+          </details>
+          <details name="question">
+            <summary>Нужно ли держать Telegram открытым?</summary>
+            <p>Нет, бот проверяет рейсы, даже когда Telegram закрыт. Чтобы не пропустить сообщение, оставьте уведомления от бота включёнными.</p>
+          </details>
+          <details name="question">
+            <summary>Можно ли искать сразу два места?</summary>
+            <p>Да. В одном отслеживании можно выбрать одно или два места. Если выберете два, бот напишет, когда на&nbsp;одном рейсе будут свободны сразу два места.</p>
+          </details>
+          <details name="question">
+            <summary>Это бесплатно? Какие есть ограничения?</summary>
+            <p>Да, бот бесплатный. Одновременно у вас могут быть два активных отслеживания свободных мест и две подписки на открытие брони. В каждом отслеживании можно выбрать до 10&nbsp;рейсов.</p>
+          </details>
+          <details name="question">
+            <summary>Как отслеживать больше 10&nbsp;рейсов на одну дату?</summary>
+            <p>Нажмите «Новое отслеживание» ещё раз, выберите ту же дату и отметьте дополнительные рейсы. Так можно следить за 20 рейсами одновременно.</p>
+          </details>
+          <details name="question">
+            <summary>Как изменить или отменить отслеживание?</summary>
+            <p>В списке активных отслеживаний и подписок нажмите «Изменить» или «Отменить». Если поездок несколько, используйте кнопку с&nbsp;номером нужной поездки.</p>
+          </details>
+      </div>
+    </section>
+
+    <section class="closing scene" aria-labelledby="closing-title">
+      <picture class="panorama">
+        <source media="(max-width: 719px)" srcset="assets/images/dusk-tall.webp">
+        <source media="(max-width: 1150px) and (max-resolution: 1.3dppx)" srcset="assets/images/dusk-small.webp">
+        <img loading="lazy" src="assets/images/dusk.webp" width="1983" height="793" alt="">
+      </picture>
+      <div class="wrap">
+        <h2 id="closing-title">Появится место&nbsp;—<br> бот напишет.</h2>
+        <a class="launch" data-telegram href="https://t.me/minskline_atriline_bot?start=landing_winter">
+          <svg width="23" height="23" aria-hidden="true"><use href="#plane"></use></svg>
+          Открыть в Telegram
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#top"><svg width="40" height="40" aria-hidden="true"><use href="#mark"></use></svg>Ловим места</a>
+    <div class="contacts">
+      <!-- Replace the reserved example address before publishing. -->
+      <a href="mailto:hello@lovim.example">hello@lovim.example</a>
+      <a href="https://t.me/minskline_atriline_bot" aria-label="/contact в боте — откройте чат и введите команду">/contact в боте</a>
+    </div>
+    <a class="back" href="#top">Наверх <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#down"></use></svg></a>
+    <p>«Ловим места» — независимый сервис. Бот сообщает о&nbsp;свободных местах и&nbsp;открытии брони. Вы&nbsp;сами бронируете место на&nbsp;сайте перевозчика или через диспетчера.</p>
+  </footer>
+
+  <dialog aria-label="Пример из Telegram">
+    <button type="button" class="close" aria-label="Закрыть">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="preview" id="example-preview" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
