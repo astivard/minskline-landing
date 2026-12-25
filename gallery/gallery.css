@@ -50,23 +50,6 @@ p { color: var(--muted) }
 #pair:hover { background: #414342 }
 
 /* Static captures */
-.series {
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  margin: -.7rem 0 1.65rem;
-  gap: clamp(.85rem, 3.5vw, 2.25rem);
-}
-.series button {
-  margin-bottom: -1px;
-  padding-block: .6rem .8rem;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  font-size: clamp(.81rem, 3.48vw, .98rem);
-  letter-spacing: -.015em;
-}
-.series button:hover { color: #141615 }
-.series [aria-pressed=true] { border-color: #222323; color: #181a19 }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.3rem clamp(1.35rem, 2.1vw, 2.3rem) }
 .grid.mobile { grid-template-columns: repeat(5,minmax(0,1fr)); column-gap: clamp(1.12rem, 1.65vw, 1.85rem) }
 article { display: flex; flex-direction: column; min-width: 0 }
@@ -138,7 +121,6 @@ iframe { display: block; border: 0; transform-origin: 0 0 }
   .select-row .actions { justify-content: space-between; width: 100% }
 }
 @media (max-width: 620px) {
-  .series { margin: 0 0 1.1rem; justify-content: space-between }
   .grid { grid-template-columns: 1fr; row-gap: 1.85rem }
   .shelf { min-height: 4rem }
   .shelf nav { font-size: .84rem; gap: .8rem }
